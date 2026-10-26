@@ -1,0 +1,198 @@
+########## ug-filesystem -> file-agent
+- cat [read/none] params: path*, offset, length
+    ret: filecontent、/
+    ex: cli.invoke --cli ug-filesystem --action cat -- --path "current" --offset 0 --length 4096
+- category [read/none] params: root-type, limit, permission
+    ret: file
+    ex: cli.invoke --cli ug-filesystem --action category -- --root-type 1 --limit 100
+- find [read/none] params: path*, pattern, type=all|dir|file|image|video|audio|archive|documents|font|application, min-size, max-size, date-type, start-timestamp, end-timestamp, max-depth, limit
+    ret: file、realpath `fileId`
+    ex: cli.invoke --cli ug-filesystem --action find -- --path "/nas/docs" --pattern "*.pdf" --type file --max-depth 1
+- getfattr [read/none] params: path*, field
+    ret: file
+    ex: cli.invoke --cli ug-filesystem --action getfattr -- --path "/nas/a.txt" --all true
+- ls [read/none] params: path*, recursive, max-depth, limit
+    ret: directory、real/path `fileId`
+    ex: cli.invoke --cli ug-filesystem --action ls -- --path "/nas/docs" --limit 100
+- md5sum [read/none] params: path*
+    ret: MD5
+    ex: cli.invoke --cli ug-filesystem --action md5sum -- --path "/nas/a.bin"
+- sha256sum [read/none] params: path*
+    ret: SHA-256
+    ex: cli.invoke --cli ug-filesystem --action sha256sum -- --path "/nas/a.bin"
+- stat [read/none] params: path*
+    ret: realpath、、time stat
+    ex: cli.invoke --cli ug-filesystem --action stat -- --path "current"
+- chtimes [state-change/gateway] params: path*, atime, mtime
+    ret: timeresult
+    ex: cli.invoke --cli ug-filesystem --action chtimes -- --path "/nas/a.txt" --mtime 1760000000
+- cpmv [state-change/gateway] params: src*, dst*, type=move|copy, action-type, overwrite
+    ret: /real
+    ex: cli.invoke --cli ug-filesystem --action cpmv -- --src "/nas/a.txt" --dst "/nas/archive" --type move
+- del [state-change/gateway] params: path*
+    ret: /， `final_path`
+    ex: cli.invoke --cli ug-filesystem --action del -- --path "/nas/a.txt"
+- echo [state-change/gateway] params: path*, content, write-mode=overwrite|append|patch, offset
+    ret: fileresult
+    ex: cli.invoke --cli ug-filesystem --action echo -- --path "/nas/a.txt" --content "hello" --write-mode overwrite
+- mkdir [state-change/gateway] params: path*, mode, parents
+    ret: directorypath
+    ex: cli.invoke --cli ug-filesystem --action mkdir -- --path "/nas/docs/contracts" --parents true
+- rename [state-change/gateway] params: path*, old-name*, new-name*
+    ret: 、
+    ex: cli.invoke --cli ug-filesystem --action rename -- --path "/nas/docs" --old-name "a.txt" --new-name "b.txt"
+- restore [state-change/gateway] params: path*
+    ret: English returnSummary text.
+    ex: cli.invoke --cli ug-filesystem --action restore -- --path "/home/user/#recycle/a.txt"
+- share-mkdir [state-change/gateway] params: volume*, folder-name*, quota-bytes, quota-unit, network-places-hide, no-permission-hide, enable-recycle, allow-only-admin-recycle
+    ret: directoryCreate
+    ex: cli.invoke --cli ug-filesystem --action share-mkdir -- --volume "volume1" --folder-name "team"
+- touch [state-change/gateway] params: path*, mode, content
+    ret: file
+    ex: cli.invoke --cli ug-filesystem --action touch -- --path "/nas/new.txt" --content "hello"
+########## ug-filemgr -> file-agent
+- mediainfo [read/none] params: path*, intranet-share-id
+    ret: data
+    ex: cli.invoke --cli ug-filemgr --action mediainfo -- --path "/nas/a.mp4"
+- scan-dedupe [read/none] params: path*, scope=all|documents|images|videos|audio
+    ret: English returnSummary text.
+    ex: cli.invoke --cli ug-filemgr --action scan-dedupe -- --path "/nas/photos" --scope images
+- tag-filter [read/none] params: tag-id*, path, recursive
+    ret: file
+    ex: cli.invoke --cli ug-filemgr --action tag-filter -- --tag-id "1" --path "/nas/docs"
+- tag-get [read/none] params: tag-id*
+    ret: tag
+    ex: cli.invoke --cli ug-filemgr --action tag-get -- --tag-id 1
+- tag-get-by-name [read/none] params: name*
+    ret: tag
+    ex: cli.invoke --cli ug-filemgr --action tag-get-by-name -- --name "重要"
+- tag-get-file [read/none] params: path*
+    ret: filetag
+    ex: cli.invoke --cli ug-filemgr --action tag-get-file -- --path "/nas/a.pdf"
+- tag-list [read/none] params: 
+    ret: tag
+    ex: cli.invoke --cli ug-filemgr --action tag-list
+- tag-list-file [read/none] params: tag-id*
+    ret: tagfile
+    ex: cli.invoke --cli ug-filemgr --action tag-list-file -- --tag-id 1
+- tag-add [state-change/gateway] params: colour, tag-id*
+    ret: tag-add result。
+    ex: cli.invoke --cli ug-filemgr --action tag-add -- --tag-id "重要" --colour "#ff0000"
+- tag-add-file [state-change/conditional] params: path*, tag-id*
+    ret: tag-add-file result。
+    ex: cli.invoke --cli ug-filemgr --action tag-add-file -- --path "/nas/a.pdf" --tag-id "1"
+- tag-delete [state-change/gateway] params: tag-id*
+    ret: tag-delete result。
+    ex: cli.invoke --cli ug-filemgr --action tag-delete -- --tag-id "1"
+- tag-delete-file [state-change/conditional] params: path*, tag-id*
+    ret: tag-delete-file result。
+    ex: cli.invoke --cli ug-filemgr --action tag-delete-file -- --path "/nas/a.pdf" --tag-id "1"
+- tag-set [state-change/gateway] params: tag-id*, name, colour
+    ret: tag-set result。
+    ex: cli.invoke --cli ug-filemgr --action tag-set -- --tag-id 1 --name "重要"
+########## file-workflow -> file-agent
+- get-user-dir [read/none] params: 
+    ret: `fileId`、realdirectory `path`
+    ex: cli.invoke --cli file-workflow --action get-user-dir
+- start [read/none] params: kind*=organize|deduplication, lang, target*, destination, by=type|btime|ctime|mtime|size|image_resolution|audio_duration|video_duration|video_resolution, filter, type-rule, scope=all|documents|images|videos|audio, keep-by=latest|oldest
+    ret: `id`、`status=planned`、`plan`
+    ex: cli.invoke --cli file-workflow --action start -- --kind organize --target "/nas/docs" --lang "中文" --by type
+- run [state-change/workflow] params: id*, start.data.id
+    ret: `id`、`status`、`total`、`succeeded`、`failed`
+    ex: cli.invoke --cli file-workflow --action run -- --id "<start.data.id>"
+- batch-del [state-change/workflow] params: paths*
+    ret: `status`、`total`、`succeeded`、`failed`
+    ex: cli.invoke --cli file-workflow --action batch-del -- --paths '["file:1","file:2"]'
+- batch-move [state-change/workflow] params: data, actionType, root, renameBy, dateField=atime|btime|ctime|mtime, sourceDir, destination
+    ret: `status`、`total`、`succeeded`、`failed`、`renamedFiles`、`hasMore`
+    ex: cli.invoke --cli file-workflow --action batch-move -- --root "current" --renameBy "date-prefix" --dateField "mtime"
+########## ug-document -> document-agent
+- page-count [read/none] params: file
+    ret: `items[].file`、`items[].page_count`
+    ex: cli.invoke --cli ug-document --action page-count -- --file "/nas/a.pdf"
+- metadata [read/none] params: file, include-pages, directory-limit
+    ret: file/directorydata、
+    ex: cli.invoke --cli ug-document --action metadata -- --file "/nas/a.pdf"
+- qa [read/none] params: query*, file, intent=qa|content_read|extraction|period|condition|comparison|summary|outline|semantic_lookup|locate_content, content-scope=auto|preview|full, top-k, entities, answer-mode=direct|list|table|prose, evidence-mode=balanced|focused|broad, max-files, body-cap
+    ret: `answer`、/evidence、coverage、Read
+    ex: cli.invoke --cli ug-document --action qa -- --query "合同的付款日期是什么？" --file "/nas/contract.pdf"
+- extract [read/none] params: query*, file, schema=auto|invoice|contract|expense|receipt|medical-report|purchase_order|mixed|mixed_reconciliation, content-scope=auto|preview|full, max-files, body-cap, dedupe
+    ret: data、、coverage、failures
+    ex: cli.invoke --cli ug-document --action extract -- --query "抽取发票信息" --file "/nas/invoice.pdf" --schema invoice
+- translate [mixed/gateway] params: query, file, target-lang, style, body-cap, max-files, extract-only, content, source-title
+    ret: `mode`、`translation`、`output_file`、`target_lang`、coverage、sources、safety
+    ex: cli.invoke --cli ug-document --action translate -- --query "翻译成英文" --file "/nas/a.docx" --target-lang en
+- writing [mixed/gateway] params: query, file, task=outline|polish|rewrite|expand|compress|draft|minutes, style=professional|formal|concise|friendly, template, content-scope=auto|preview|full, max-length, body-cap, max-files, extract-only, content, source-title
+    ret: `mode`、`draft`、`output_file`、`task`、`processing_mode`、coverage、sources、safety
+    ex: cli.invoke --cli ug-document --action writing -- --query "整理会议纪要" --file "/nas/meeting.docx" --task minutes
+- reconcile [read/none] params: query, file, max-files
+    ret: result、、 coverage
+    ex: cli.invoke --cli ug-document --action reconcile -- --query "核对合同和发票金额" --file "/nas/contract.pdf" --file "/nas/invoice.pdf"
+########## ug-knowledge -> knowledge-agent
+- answer-official [read/none] params: query*
+    ret: Knowledge
+    ex: cli.invoke --cli ug-knowledge --action answer-official -- --query "NAS 如何开启文件共享？"
+- audio-transcription [read/none] params: path, language, speak-count
+    ret: `items[].transcriptText`、`transcriptRef`、`segments`、`sourceKind`、`sourcePath`、coverage、summary、failures、quality、warnings
+    ex: cli.invoke --cli ug-knowledge --action audio-transcription -- --path "/nas/audio/meeting.m4a" --language zh
+- collect-evidence [read/none] params: query*, path, extension, full
+    ret: `evidence`、sources、coverage、failures/warnings
+    ex: cli.invoke --cli ug-knowledge --action collect-evidence -- --query "总结项目风险" --path "/nas/project" --extension pdf --full
+- save-text [state-change/workflow] params: path, content, content-ref, filename-hint
+    ret: real `verified=true`、`outputFile`、`contentBytes`
+    ex: cli.invoke --cli ug-knowledge --action save-text -- --path "/nas/notes" --content "# 会议纪要" --filename-hint "会议纪要"
+########## ug-photo -> photo-agent
+- albums [read/none] params: keyword, album-select=all|my|shared, album-perm, album-type=regular|condition|baby|folder|face|location|pet|object|custom|city, share-select=private|shared-by-me|shared-with-me, page, page-size, sort-by=photo-count|upload-time|name|create-time, asc, raw
+    ret: Album、real `album_uuid`、photos
+    ex: cli.invoke --cli ug-photo --action albums -- --keyword "旅行" --album-select all
+- album-detail [read/none] params: album-uuid, get-type=basic|full|figure-list, raw
+    ret: Albumpeople
+    ex: cli.invoke --cli ug-photo --action album-detail -- --album-uuid "album_uuid" --get-type full
+- figure-albums [read/none] params: album-name, album-uuid, show-hidden, show-name=all|named|unnamed, page, page-size, sort-by, asc, raw
+    ret: people/Album UUID
+    ex: cli.invoke --cli ug-photo --action figure-albums -- --show-name named --page 1
+- object-albums [read/none] params: album-name, album-uuid, page, page-size, sort-by, asc, raw
+    ret: Album UUID
+    ex: cli.invoke --cli ug-photo --action object-albums -- --album-name "宠物"
+- search-picture [read/none] params: album-uuid, album-name, album-type, figure-uuid, figure-name, pet-uuid, pet-name, figure-pet-method=or|and, ai-object-index, ai-object-uuid, ai-object-name, location, dir, file-name-contains, ocr-contains, start-time, end-time, total-judge, file-type=all|image|video|gif|live, range-personal, range-share, camera-model, lens-model, focal, exposure, aperture, iso, page, page-size, sort-by, asc, raw
+    ret: photos/、fileidentity
+    ex: cli.invoke --cli ug-photo --action search-picture -- --figure-name "小明" --start-time "2026-01-01"
+- search-screen [read/none] params: category=screen|figure|pet|scene|card|ocr|location|folder|file|album|car-animal|screen-custom|custom, keyword, album-type, album-uuid, figure-uuid, pet-uuid, storage-type=personal|shared|personal-shared|all, common-album-type=system|custom|offline, index-id, class-index, range-personal, range-share, location-level=country|province|city|district|street|town|address, folder-id, path, file-type, camera-model, lens-model, focal, exposure, aperture, iso, page, page-size, sort-by, asc, total-judge, raw
+    ret: Search、 UUID/ID
+    ex: cli.invoke --cli ug-photo --action search-screen -- --category scene --keyword "雪景"
+- search-classify [read/none] params: keyword, category=figure-pet|file-image-recognition, page, page-size, raw
+    ret: people/
+    ex: cli.invoke --cli ug-photo --action search-classify -- --keyword "团团" --category figure-pet
+- search-hint [read/none] params: keyword, cover-total, record, page, page-size, raw
+    ret: Search/
+    ex: cli.invoke --cli ug-photo --action search-hint -- --keyword "深圳"
+- meta [read/none] params: path, raw
+    ret: EXIF/data、failure/
+    ex: cli.invoke --cli ug-photo --action meta -- --path "/nas/photo.jpg"
+- vision-ocr [read/none] params: path
+    ret: OCR text AI
+    ex: cli.invoke --cli ug-photo --action vision-ocr -- --path "/nas/photo.jpg"
+- vision-vlm [read/none] params: path, prompt, model, max-tokens, temperature, top-p
+    ret: result
+    ex: cli.invoke --cli ug-photo --action vision-vlm -- --path "/nas/photo.jpg" --prompt "图片里有什么？"
+- health [read/none] params: domain
+    ret: photos CLI
+    ex: cli.invoke --cli ug-photo --action health -- --domain photo
+- create-album [state-change/workflow] params: album-name, add-item, sub-type=default|temporary, query
+    ret: real `album_uuid` scene；/ blocked
+    ex: cli.invoke --cli ug-photo --action create-album -- --album-name "宠物相册" --query "去年国庆的猫"
+- create-album-condition [state-change/workflow] params: album-name, file-type=image|video|folder|oexe, location=image|video|folder|oexe, dir=image|video|folder|oexe, figure-uuid=image|video|folder|oexe, figure-name=image|video|folder|oexe, pet-uuid=image|video|folder|oexe, pet-name=image|video|folder|oexe, camera-model=image|video|folder|oexe, lens-model=image|video|folder|oexe, focal=image|video|folder|oexe, exposure=image|video|folder|oexe, aperture=image|video|folder|oexe, iso=image|video|folder|oexe, file-name-contains=image|video|folder|oexe, ocr-contains=image|video|folder|oexe, start-time, end-time
+    ret: Albumreal UUID
+    ex: cli.invoke --cli ug-photo --action create-album-condition -- --album-name "旅行照片" --camera-model "X-T5"
+- create-album-anniversary [state-change/workflow] params: album-name, commemorate-method=year|month, commemorate-month, commemorate-day, commemorate-range, start-time, end-time
+    ret: Albumreal UUID
+    ex: cli.invoke --cli ug-photo --action create-album-anniversary -- --album-name "结婚纪念日" --commemorate-method year --commemorate-month 5 --commemorate-day 20
+- create-album-baby [state-change/workflow] params: album-name, add-item, baby-name, person-name, gender, birthday, blood-type=unset|A|B|O|AB|other, height, weight, figure-uuid, query
+    ret: Albumreal UUID people
+    ex: cli.invoke --cli ug-photo --action create-album-baby -- --baby-name "豆豆" --person-name "豆豆" --birthday "2021.12.1" --gender "男"
+- create-album-custom [state-change/workflow] params: album-name
+    ret: Albumreal UUID
+    ex: cli.invoke --cli ug-photo --action create-album-custom -- --album-name "露营"
+- timeline [state-change/workflow] params: figure-uuid, figure-name, pet-uuid, pet-name, figure-pet-method=or|and, location, dir, album-uuid, album-name, album-type, ai-object-index, ai-object-uuid, ai-object-name, file-name-contains, ocr-contains, start-time, end-time, camera-model=all|image|video|gif|live, lens-model=all|image|video|gif|live, focal=all|image|video|gif|live, exposure=all|image|video|gif|live, aperture=all|image|video|gif|live, iso=all|image|video|gif|live, file-type=all|image|video|gif|live, group-by=month|year
+    ret: `status=completed|submitted|partial|blocked`、、directory ID、/failure
+    ex: cli.invoke --cli ug-photo --action timeline -- --group-by month --start-time "2026-01-01" --end-time "2026-12-31"
