@@ -20,3 +20,5 @@ __pycache__/
 *.pyc
 .vscode/
 Thumbs.db
+
+docs/
