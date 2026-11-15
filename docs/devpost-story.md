@@ -31,13 +31,13 @@ The package passes the official static checker with zero errors and zero warning
 - **Writing for a local model.** Instructions had to be short, literal, and self-contained. Every delegation says what to return, what not to touch, and what to do when the result is empty.
 - **Keeping the Skill honest.** Vision models misread serials and invent brands. The design treats every detection as a proposal the user confirms, and value estimates are labeled unverified and kept in a separate column from documented values.
 - **Matching without IDs.** Receipts rarely name the exact item in the photo. The matching rules fall back from serial, to brand and model, to brand and category, and refuse to guess beyond that.
-- **The obvious objection.** A home NAS can be lost in the same fire as the home. So the claim pack is deliberately small and portable, and the Skill ends by reminding you to copy it off-site. Most claims, though, are burglaries, water damage, and dead electronics, where the NAS survives.
+- **The obvious objection.** A home NAS can be lost in the same fire as the home. So the claim pack is a small, portable index of every item with the paths of its photos and receipts, and the Skill ends by reminding you to copy it off-site together with those files. Most claims, though, are burglaries, water damage, and dead electronics, where the NAS survives.
 
 ## What we learned
 
 The capability catalog is the real spec. Half my first ideas died when I checked whether an action existed. Writing orchestration instead of code also changes how you think about errors: you cannot catch an exception, so you must say in plain language what happens on `failed`, `cancelled`, `waiting_user`, and `waiting_approval`.
 
-The biggest lesson came from a local dry run before any NAS access: twelve real photos of three rooms, synthetic receipts, and Claude Code following `SKILL.md` literally as a stand-in for Uliya. The first version of the workflow looked complete on paper and had twelve holes in practice:
+The biggest lesson came from a local dry run before any NAS access: twelve real photos of three rooms, synthetic receipts, and Claude Code following `SKILL.md` literally as a stand-in for Uliya. The first version of the workflow looked complete on paper and had twelve holes in practice, among them:
 
 - a label close-up could attach to the wrong item when only the product type matched, so brand now has to match;
 - model numbers printed on devices were never asked for, so a readable "E525w" or "P1S" was lost;

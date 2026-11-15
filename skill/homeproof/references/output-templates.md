@@ -39,7 +39,7 @@ Generated: {date} · Photos: {photo_folder} · Documents: {documents_folder}
 # Insurance Claim Pack
 Owner: {user_name_if_given} · Property: {address_if_given} · Prepared: {date}
 
-Keep a copy of this file outside the home (email, cloud folder, printed copy).
+This pack is an index: it names the photos and proof documents stored on the NAS. Keep a copy outside the home (email, cloud folder, printed copy), together with the photos and documents it lists.
 
 ## {room_name}
 ### {name}
@@ -85,3 +85,5 @@ One header row, then one row per item. Columns, in this order:
 Quote any field that contains a comma. Separate multiple photo paths with a semicolon.
 
 Add one row per photo that produced no items or could not be analyzed: item set to `(no items)` or `(not analyzed)`, proof_status set to `n-a`, source_photos set to the photo path, and the other fields empty. Repeat runs read this column to skip photos already processed.
+
+Add one row per document that matched no item or held no purchase information: item set to `(receipt without item)` or `(no purchase record)`, proof_status set to `n-a`, proof_document set to the document path, product, price, and date in notes for a receipt, and the other fields empty. Repeat runs read the proof_document column to skip documents already processed.

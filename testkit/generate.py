@@ -10,6 +10,7 @@ Run:  python testkit/generate.py      (needs: pip install pillow reportlab)
 import os
 import random
 import re
+import sys
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -201,5 +202,22 @@ def main():
     print("Suggested items to photograph (no receipt on purpose):", ", ".join(NO_PROOF))
 
 
+def extras():
+    """Two more labels for the update tests, written to testkit/later/ (see docs/test-expected.md)."""
+    later = os.path.join(os.path.dirname(HOUSE), "later")
+    os.makedirs(later, exist_ok=True)
+    random.seed(11)
+    # A second monitor of the same model with a different serial: must stay a separate unit.
+    label_image(os.path.join(later, "label-orbit-27u8-second.png"), "Orbit", "27U8", "402NTQD6B377",
+                ["Made in 2024   120V ~ 60Hz", "Type: Monitor"])
+    # A second photo of the TV label already in the inventory: must add evidence, not a new row.
+    label_image(os.path.join(later, "label-vexa-vx55q8-again.png"), "Vexa", "VX55Q8", "0CRM3HBT500214V",
+                ["Made in 2024   120V ~ 60Hz", "Type: 55-inch QLED TV"])
+    print("Extras written to", later)
+
+
 if __name__ == "__main__":
-    main()
+    if "--extras" in sys.argv:
+        extras()
+    else:
+        main()

@@ -4,9 +4,11 @@ Apply these rules in Step 8 to the confirmed items and the purchase records. Use
 
 ## Proof status
 
-Check the rules in order and stop at the first that applies.
+Serial conflict comes first: when the item and a record both have a serial number and the serials differ, that record can never confirm or probably match the item, even when brand and model agree. Show each such conflict to the user in Step 8.
 
-1. **confirmed**: the item and a purchase record share the same serial number, or the same brand and model number.
+Then check the rules in order and stop at the first that applies.
+
+1. **confirmed**: the item and a purchase record share the same serial number, or the same brand and model number with no serial conflict.
 2. **confirmed**: the user attached the record to the item explicitly in Step 5 or Step 8.
 3. **probable**: the item and a record share the same brand and the same category, and the record is the only one of that brand and category. Also probable when the record product name contains the item name and no other item of that category exists in the home.
 4. **none**: no record matches, or more than one record matches and the user did not choose one.
@@ -15,13 +17,14 @@ A record may be matched to several items only when its quantity covers them. Nev
 
 ## Documented value
 
-- Use the unit price multiplied by the item count, in the record's currency.
+- Use the unit price multiplied by the units the record covers for this item: the item count or the record quantity not yet given to other items, whichever is smaller. Never value more units than the record covers.
+- When the record covers fewer units than the item count, note "receipt covers N of M". The uncovered units get no documented value; when estimates are enabled they get a separate unverified estimate.
 - When a record has a total but no unit price, use the total divided by its quantity.
 - Convert nothing. If a record uses a different currency than the user's, keep the record currency and flag the item.
 
 ## Replacement estimate (unverified)
 
-Only when estimates are enabled and the item has no documented value:
+Only when estimates are enabled and the item, or some of its units, has no documented value:
 
 - Give a single rounded number in the user's currency, based on the item's category, brand, and visible condition.
 - Label it "estimate, unverified" everywhere it appears and keep it in a separate column from documented values.

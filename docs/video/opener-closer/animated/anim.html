@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homeproof animated closer</title>
+<!--
+  Animated closer for the Homeproof promo. Made from the hackathon-packager anim template.
+  The card parts are PNG layers exported by `python tools/closer_layers.py` with the same drawing code as
+  overlays/end-card-full.png, so the last frame of close-full matches that static card, and the last
+  frame of close-overlay matches end-card-overlay.png.
+  Render (24 fps to match the promo timeline):
+    PLAYWRIGHT_FROM=D:/Projects/Kiroween/grimsheet node ~/.claude/skills/hackathon-packager/scripts/animate.cjs \
+      docs/video/opener-closer/animated/anim.html --out docs/video/opener-closer/animated/mp4 --fps 24 --webm
+-->
+<style>
+:root { --green: #2ecc71; --pill: #eef1f4; --pill-ink: #1c232c; --font: "Segoe UI", Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #000; font-family: var(--font); }
+section { display: none; position: absolute; inset: 0; overflow: hidden; }
+section.on { display: block; }
+section.alpha { background: transparent; }
+html:has(section.alpha.on), html:has(section.alpha.on) body { background: transparent; }
+.l { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+@keyframes fade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise   { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes nasIn  { from { opacity: 0; transform: translateY(36px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes bar    { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wipe   { from { clip-path: inset(0 1784px 0 0); transform: translateX(-18px); } to { clip-path: inset(0 900px 0 0); transform: none; } }
+@keyframes pop    { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 70% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+                    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes absorb { from { opacity: 1; left: var(--x); top: var(--y); transform: translate(-50%, -50%) scale(1); }
+                    to   { opacity: 0; left: 1300px; top: 540px; transform: translate(-50%, -50%) scale(.25); } }
+@keyframes pulse  { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+
+/* layers: every animation starts at 0 ms, sequenced by delay, fill both */
+.bg      { animation: fade .5s ease-out 0s both; }
+.nas     { transform-origin: 1390px 840px; animation: nasIn .9s cubic-bezier(.2,.8,.3,1) .15s both; }
+.glowup  { position: absolute; left: 1300px; top: 540px; width: 900px; height: 700px; translate: -50% -50%;
+           background: radial-gradient(closest-side, rgba(46, 204, 113, .35), rgba(46, 204, 113, 0)); animation: pulse .9s ease-out 2.0s both; }
+.pill    { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 14px; white-space: nowrap;
+           background: var(--pill); color: var(--pill-ink); border-radius: 999px; padding: 12px 28px 12px 14px;
+           font-size: 34px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+           animation: pop .45s ease-out var(--in) both, absorb .5s cubic-bezier(.5,0,.8,.4) var(--out) forwards; }
+.pill i  { width: 42px; height: 42px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+.pill i::after { content: ""; width: 10px; height: 20px; border: solid #fff; border-width: 0 5px 5px 0; transform: translateY(-3px) rotate(45deg); }
+.pill span { font-weight: 400; color: #4a5562; }
+.bar     { transform-origin: 0 330px; animation: bar .45s cubic-bezier(.2,.8,.3,1) var(--t-bar) both; }
+.title   { animation: wipe .7s cubic-bezier(.2,.8,.3,1) var(--t-title) both; }
+.tagline { animation: rise .5s ease-out var(--t-tag) both; }
+.body    { animation: rise .5s ease-out var(--t-body) both; }
+.byline  { animation: rise .5s ease-out var(--t-by) both; }
+
+#close-full    { --t-bar: 2.3s; --t-title: 2.45s; --t-tag: 2.95s; --t-body: 3.3s; --t-by: 3.6s; }
+#close-overlay { --t-bar: .35s; --t-title: .5s; --t-tag: 1.0s; --t-body: 1.35s; --t-by: 1.65s; }
+#close-overlay .scrim { animation: fade .5s ease-out 0s both; }
+
+/* opener: pills start as "proof?" (grey) and flip to proven (green check), then fly into the NAS */
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hide { from { opacity: 1; } to { opacity: 0; } }
+.pill .q { background: #8a96a3; position: relative; }
+.pill .q::after { content: "?"; border: 0; width: auto; height: auto; transform: none; color: #fff; font-size: 28px; font-weight: 700; }
+.pill .stack { display: grid; }
+.pill .stack > * { grid-area: 1 / 1; }
+.pill .ic { display: grid; width: 42px; height: 42px; }
+.pill .ic > i { grid-area: 1 / 1; }
+.pill .c, .pill .b { animation: show .25s ease-out var(--ok) both; }
+.pill .q, .pill .a { animation: hide .25s ease-out var(--ok) both; }
+#open-title { --t-bar: 2.4s; --t-title: 2.55s; --t-tag: 3.05s; }
+</style>
+</head>
+<body>
+
+<!-- Opener, 4.5 s: proof missing -> proven -> title. Ends on bg + NAS + bar + title + tagline. -->
+<section id="open-title" data-duration="4.5">
+  <img class="l bg" src="layers/bg.png" alt="">
+  <div class="glowup"></div>
+  <img class="l nas" src="layers/nas.png" alt="">
+  <div class="pill" style="--x: 1080px; --y: 215px; --in: .55s; --ok: 1.35s; --out: 1.95s"><span class="ic"><i class="q"></i><i class="c"></i></span>TV <span class="stack"><span class="a">· proof?</span><span class="b">· photo + receipt</span></span></div>
+  <div class="pill" style="--x: 1580px; --y: 185px; --in: .75s; --ok: 1.5s; --out: 2.05s"><span class="ic"><i class="q"></i><i class="c"></i></span>Laptop <span class="stack"><span class="a">· proof?</span><span class="b">· serial + receipt</span></span></div>
+  <div class="pill" style="--x: 1420px; --y: 925px; --in: .95s; --ok: 1.65s; --out: 2.15s"><span class="ic"><i class="q"></i><i class="c"></i></span>Sofa <span class="stack"><span class="a">· proof?</span><span class="b">· photo + receipt</span></span></div>
+  <img class="l bar" src="layers/bar.png" alt="">
+  <img class="l title" src="layers/title.png" alt="">
+  <img class="l tagline" src="layers/tagline.png" alt="">
+</section>
+
+<!-- Opaque closer, 6 s: ends on the same frame as overlays/end-card-full.png -->
+<section id="close-full" data-duration="6">
+  <img class="l bg" src="layers/bg.png" alt="">
+  <div class="glowup"></div>
+  <img class="l nas" src="layers/nas.png" alt="">
+  <div class="pill" style="--x: 1080px; --y: 215px; --in: .75s; --out: 1.85s"><i></i>TV <span>· photo + receipt</span></div>
+  <div class="pill" style="--x: 1580px; --y: 185px; --in: 1.0s; --out: 1.95s"><i></i>Laptop <span>· serial + receipt</span></div>
+  <div class="pill" style="--x: 1420px; --y: 925px; --in: 1.25s; --out: 2.05s"><i></i>Sofa <span>· photo + receipt</span></div>
+  <img class="l bar" src="layers/bar.png" alt="">
+  <img class="l title" src="layers/title.png" alt="">
+  <img class="l tagline" src="layers/tagline.png" alt="">
+  <img class="l body" src="layers/body.png" alt="">
+  <img class="l byline" src="layers/byline.png" alt="">
+</section>
+
+<!-- Transparent closer, 4 s, for the NAS hold at the end of clip 6: ends on end-card-overlay.png -->
+<section id="close-overlay" class="alpha" data-duration="4">
+  <img class="l scrim" src="layers/scrim.png" alt="">
+  <img class="l bar" src="layers/bar.png" alt="">
+  <img class="l title" src="layers/title.png" alt="">
+  <img class="l tagline" src="layers/tagline.png" alt="">
+  <img class="l body" src="layers/body.png" alt="">
+  <img class="l byline" src="layers/byline.png" alt="">
+</section>
+
+<script>
+const id = new URLSearchParams(location.search).get('frame');
+const el = id && document.getElementById(id);
+if (el) el.classList.add('on'); else document.querySelector('section').classList.add('on');
+</script>
+</body>
+</html>

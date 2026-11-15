@@ -14,7 +14,7 @@ Homeowners, renters, landlords, and home-office owners. After a burglary, flood,
 
 ## 3. What is your proposed solution?
 
-The user photographs each room and the labels of valuable items. The Skill detects items with the NAS vision model, reads serial numbers by OCR, extracts purchase data from receipts and warranties, matches proof to items, and saves the documents after user review. Re-running processes only new photos and updates the inventory.
+The user photographs each room and the labels of valuable items. The Skill detects items with the NAS vision model, reads serial numbers by OCR, extracts purchase data from receipts and warranties, matches proof to items, and saves the documents after user review. Re-running processes only new photos and receipts.
 
 ## 4. What is the Core User Flow?
 
@@ -22,7 +22,7 @@ The user photographs each room and the labels of valuable items. The Skill detec
 
 ## 5. What substantive difference does your idea offer compared with existing tools or conventional AI solutions?
 
-Inventory apps require manual entry and upload home interiors and purchase history to a vendor's cloud. Chat assistants cannot see the files. This Skill reuses data the NAS already holds, processes it locally, keeps the output on the device, and goes beyond listing by matching every item to its proof and warranty.
+Homeproof matches the photos and receipts already on the NAS, so nothing is typed in. Typical inventory apps rely on manual entry and a vendor's cloud; chat assistants cannot see the files. Processing is local, output stays on the device, and items link to the receipts and warranties found.
 
 ## 6. Which UGREEN AI NAS capabilities will be used, and at which step in the workflow?
 
@@ -38,11 +38,11 @@ Implemented: complete SKILL.md and references, passing the official static check
 
 ## 9. What is your final validation plan?
 
-Test 1: three rooms, twelve photos, six PDF receipts — at least 80% of items detected and all six receipts matched. Test 2: re-run after adding two photos — only the new photos are processed and existing rows stay unchanged. Edge case: documents folder "none" plus a blank-wall photo — all items get proof "none", the photo is reported empty, and the run completes.
+Test 1: three rooms, photos plus label close-ups, receipts with deliberate non-matches — at least 80% of items detected, expected matches exact, no false matches. Test 2: two photo updates, then a receipt alone — only new files processed, rows kept, totals updated. Edge case: documents folder "none" plus a blank-wall photo — all items get proof "none", the photo is reported empty, and the run completes.
 
 ## 10. Are there any known limitations of your Project?
 
-The local vision model may miss or mislabel items and misread serials, so every list is user-reviewed. Replacement estimates are unverified. Large folders are processed in batches of forty. A home NAS can be destroyed with the home, so the Skill reminds the user to copy the claim pack off-site. No external dependencies.
+The local vision model may miss or mislabel items and misread serials, so every list is user-reviewed. Replacement estimates are unverified. Rooms above forty photos ask: all, or the newest forty. A home NAS can be destroyed with the home, so the Skill reminds the user to copy the claim pack off-site. No external dependencies.
 
 ---
 
