@@ -38,4 +38,4 @@ The Skill is designed for the NAS's local models (vision, OCR, document extracti
 
 ## Status
 
-Passes the official static checker (uliya-skill-kit) with 0 errors and 0 warnings. Rehearsed in a local dry run with real room photos and synthetic receipts. Not yet validated on a UGREEN AI NAS; validation is planned for the finalist test day.
+Passes the official static checker (uliya-skill-kit) with 0 errors and 0 warnings. Rehearsed in a local dry run with real room photos and synthetic receipts. Not yet validated on a UGREEN AI NAS.
